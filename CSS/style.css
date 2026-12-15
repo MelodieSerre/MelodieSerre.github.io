@@ -1,0 +1,1084 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    /* Organise en colonne */
+    justify-content: space-between;
+    /* Footer en bas */
+    min-height: 100vh;
+    /* Prend toute la hauteur de la page */
+    font-family: 'Inter', sans-serif;
+    background-color: #ffffff;
+}
+
+
+
+
+/*************** ACUEIL ***************/
+
+
+
+
+/* SECTION HERO */
+
+
+.page-home .hero-section {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: url("../img/fond\ partie\ 1.2.png") no-repeat center center/cover;
+    color: #000;
+    position: relative;
+}
+
+
+
+/* NAVBAR */
+
+
+
+.navbar {
+    width: 100%;
+    height: 60px;
+    display: flex;
+    justify-content: space-between;
+    /* Sépare les éléments (logo, contenu centré, contact) */
+    align-items: center;
+    padding: 0 146px;
+    position: fixed;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    width: 50px;
+    height: auto;
+}
+
+.nav-center {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 56px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    color: #000;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.nav-contact {
+    text-decoration: none;
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    color: #000;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-left: auto;
+    /* Aligne le lien contact à droite */
+}
+
+.navbar a {
+    text-decoration: none;
+    list-style: none;
+}
+
+
+.navbar.scrolled a {
+    color: #ffffff;
+    /* Exemple de couleur */
+}
+
+.navbar.scrolled {
+    background-color: rgba(0, 0, 0, 0.8);
+    /* Exemple de fond si nécessaire */
+}
+
+
+
+/* HERO TITLE */
+
+
+
+.hero-content {
+    text-align: center;
+    z-index: 2;
+}
+
+.hero-title {
+    font-size: 5.625rem;
+    font-family: 'Inter', sans-serif;
+    color: #011627;
+    font-variation-settings: "wght" 400;
+    /* Poids variable défini à 0 */
+}
+
+.hero-outline {
+    font-family: 'Inter var', sans-serif;
+    font-weight: 400;
+    color: transparent;
+    -webkit-text-stroke: 1px #011627;
+    /* Ajoute le contour */
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    margin-top: 10px;
+    font-family: 'Inter', sans-serif;
+}
+
+
+/* CARTES */
+
+
+.container {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    height: 800px;
+    /* Hauteur fixe pour les cartes */
+    background: url("../img/Fond_cartes.png") no-repeat center center/cover;
+    position: relative;
+
+    transform: translateZ(0);
+    /* Forçage GPU */
+    filter: blur(0.1px);
+    /* Évite les artefacts visuels */
+    will-change: transform;
+}
+
+.card {
+    position: relative;
+    flex: 1 1 25%;
+    /* Chaque carte prend 1/4 des colonnes */
+    overflow: hidden;
+    cursor: pointer;
+    background: transparent;
+}
+
+.card img {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    transform: translateY(100%);
+    transition: transform 0.5s ease-in-out, filter 0.5s ease-in-out;
+    will-change: transform;
+}
+
+.card:hover img {
+    transform: translateY(0);
+    filter: brightness(0.55);
+    /* Assombrit l'image pour garder le titre lisible */
+}
+
+.card .label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-weight: bold;
+    font-size: 2rem;
+    z-index: 1;
+}
+
+
+/* À PROPOS */
+
+
+.about-section {
+    width: 100%;
+    padding: 60px 100px;
+    background-color: #fff;
+}
+
+.about-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-left: calc(10px + 24px);
+    /* Ajout du padding pour correspondre au rond du footer */
+}
+
+.about-title {
+    font-size: 3rem;
+    font-family: 'Inter var', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: transparent;
+    /* Rendu transparent à l'intérieur */
+    -webkit-text-stroke: 1px #000;
+    /* Contour noir */
+
+    margin-right: 20px;
+    /* Espace entre le titre et la ligne */
+    white-space: nowrap;
+    /* Garde « À PROPOS » sur une seule ligne */
+}
+
+.line-decoration-about {
+    position: relative;
+    margin-left: 10px;
+    border-top: 2px solid #011627;
+    /* Couleur du trait */
+    flex: 1;
+    /* Le trait prend toute la place restante */
+}
+
+.line-decoration-about::after {
+    content: "";
+    position: absolute;
+    top: -12px;
+    /* Positionne le rond sur la ligne */
+    right: -12px;
+    /* Positionne le rond exactement à la fin de la ligne */
+    width: 24px;
+    height: 24px;
+    background-color: #011627;
+    /* Couleur du rond */
+    border-radius: 50%;
+    /* Cercle */
+}
+
+.about-content {
+    display: flex;
+    gap: 200px;
+    /* Écart entre la photo et le texte */
+    justify-content: center;
+    align-items: center;
+}
+
+.profile-picture img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 103px 0px 103px 0px;
+    /* Coins arrondis haut gauche et bas droite */
+}
+
+.about-description {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    /* Ajoute un espacement entre les éléments */
+    width: 700px;
+}
+
+.about-description p {
+    font-size: 1.25rem;
+    /* Taille légèrement plus grande */
+    color: #333;
+    margin-bottom: 20px;
+    /* Espace sous le paragraphe */
+}
+
+.skills-section {
+    margin-top: 30px;
+}
+
+.skills-section h3 {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #011627;
+    position: relative;
+    /* Nécessaire pour que le ::before soit bien positionné */
+    display: inline-block;
+    z-index: 2;
+    /* S'assure que le texte reste au-dessus */
+}
+
+.skills-section h3::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    /* Décale le rectangle bleu vers la droite */
+    bottom: 1px;
+    /* Ajuste la hauteur du rectangle */
+    width: 100%;
+    /* Réduit la largeur totale pour compenser le décalage */
+    height: 0.8em;
+    /* Hauteur du rectangle bleu */
+    background-color: #aaf8f1;
+    /* Couleur bleu clair */
+    z-index: -1;
+    /* Passe derrière le texte */
+    border-radius: 3px;
+    /* Optionnel pour arrondir */
+}
+
+
+
+
+
+.skills-icons {
+    display: flex;
+    gap: 40px;
+    /* Espacement entre les icônes */
+    margin-top: 20px;
+}
+
+.skills-icons img {
+    width: 60px;
+    height: auto;
+    transition: transform 0.3s ease;
+}
+
+.skills-icons img:hover {
+    transform: scale(1.1);
+    /* Effet zoom au survol */
+}
+
+.cv-button {
+    margin-left: auto;
+    /* Pousse le bouton vers la droite */
+    margin-top: 40px;
+    display: inline-block;
+    background-color: #ff4b4b;
+    color: white;
+    padding: 15px 25px;
+    font-size: 1.2rem;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.cv-button:hover {
+    background-color: #ff6f6f;
+    transform: translateY(-3px);
+    /* Légère élévation du bouton au survol */
+}
+
+
+
+/* FOOTER */
+
+
+.footer {
+    background-color: #0E0D0D;
+    color: #ccc;
+    text-align: center;
+    padding: 59px 0;
+    position: relative;
+    width: 100%;
+}
+
+.footer-top,
+.footer-bottom {
+    position: relative;
+}
+
+.line-decoration {
+    position: relative;
+    width: calc(100% - 300px);
+    /* Ajuste la largeur des lignes */
+    margin: 0 auto;
+    /* Centre la ligne horizontalement */
+    border-top: 2px solid #ccc;
+    /* Crée le trait */
+}
+
+.line-decoration::before,
+.line-decoration::after {
+    content: "";
+    position: absolute;
+    top: -12px;
+    /* Position des ronds par rapport au trait */
+    width: 24px;
+    height: 24px;
+    background-color: #fff;
+    border-radius: 50%;
+}
+
+.line-decoration::before {
+    left: -5px;
+    /* Rond gauche */
+}
+
+.line-decoration::after {
+    right: -5px;
+    /* Rond droit */
+}
+
+
+.footer-title {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #D9D9D9;
+    margin: 20px 0;
+    letter-spacing: 12px;
+    margin-bottom: 108px;
+    /* Ajoute un espacement sous le titre */
+    margin-top: 54px;
+}
+
+.footer-details {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    /* Maintient la structure */
+    align-items: center;
+    /* Centre verticalement les éléments */
+    margin: 20px 0;
+    padding: 0 150px;
+    /* Ajoute un espacement des deux côtés */
+    margin-bottom: 108px;
+}
+
+.footer-details p,
+.footer-details a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 1.25rem;
+    margin: 0;
+}
+
+
+.scroll-up {
+    position: absolute;
+    /* Positionnement absolu par rapport à .footer-bottom */
+    transform: translate(-50%, -50%);
+    /* Centre parfaitement horizontalement et verticalement */
+    left: 50%;
+    /* Centre horizontalement */
+    z-index: 10;
+    /* S'assure que le bouton est au-dessus */
+}
+
+
+
+.scroll-arrow img {
+    width: 60px;
+    /* Taille du bouton */
+    height: 60px;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.scroll-arrow img:hover {
+    transform: scale(1.1);
+    /* Effet d'agrandissement doux */
+}
+
+.footer-portfolio {
+    font-size: 1rem;
+    margin-top: 58px;
+    color: #999;
+}
+
+.footer-phone {
+    position: absolute;
+    left: 50%;
+    /* Centre horizontalement */
+    transform: translateX(-50%);
+    /* Décale pour être parfaitement centré */
+    text-align: center;
+}
+
+.footer-linkedin img {
+    width: 150px;
+    /* Réduit la largeur du logo */
+    height: auto;
+    /* Hauteur fixe pour le logo */
+    object-fit: contain;
+    /* Garde les proportions sans déformation */
+    display: inline-block;
+    /* Aligne correctement le logo */
+    vertical-align: middle;
+    /* Centre verticalement */
+    transition: transform 0.3s ease;
+    /* Effet au survol */
+}
+
+.footer-linkedin img:hover {
+    transform: scale(1.1);
+    /* Agrandissement léger au survol */
+}
+
+.footer-bottom {
+    position: relative;
+    /* Rend le conteneur parent une référence pour le bouton */
+}
+
+/* Pour les écrans de 768px ou moins */
+@media (max-width: 768px) {
+    .container {
+        display: flex;
+        /* Assure que Flexbox est actif */
+        flex-direction: column;
+        /* Empile les cartes verticalement */
+        align-items: center;
+        /* Centre les cartes horizontalement */
+        gap: 20px;
+        /* Espace vertical entre les cartes */
+        height: auto;
+        /* Permet de s'adapter au contenu */
+        padding: 20px;
+        /* Ajoute un peu d'espace autour */
+    }
+
+    .card {
+        position: relative;
+        width: 90%; /* Largeur adaptée */
+        max-width: 400px; /* Limite maximale de largeur */
+        margin: 0 auto; /* Centre horizontalement chaque carte */
+        overflow: hidden;
+        border-radius: 10px;
+    }
+    .card img {
+        position: relative;
+        /* Permet un positionnement standard */
+        width: 400px;
+        /* Image prend toute la largeur de la carte */
+        height: 400px;
+        /* Ajuste automatiquement la hauteur */
+        transform: none;
+        /* Annule l'effet translateY */
+        transition: none;
+        /* Désactive l'animation pour mobile */
+        object-fit: cover;
+        /* Maintient les proportions de l'image */
+        border-radius: 10px;
+        /* Coins arrondis */
+
+    }
+
+    .card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 400px;
+        height: 400px;
+        background: rgba(0, 0, 0, 0.5);
+        /* Fond noir transparent */
+        z-index: 1;
+        /* Place le fond au-dessus de l'image */
+        border-radius: 10px;
+        /* Respecte les coins arrondis */
+    }
+
+    .card:hover img {
+        transform: none;
+        /* Aucun effet de hover sur mobile */
+    }
+
+    .card .label {
+        position: absolute;
+        /* Superpose le titre sur l'image */
+        top: 50%;
+        /* Centre verticalement */
+        left: 50%;
+        /* Centre horizontalement */
+        transform: translate(-50%, -50%);
+        /* Corrige le centrage */
+        color: white;
+        /* Texte blanc */
+        font-size: 1.5rem;
+        /* Taille du texte */
+        font-weight: bold;
+        /* Texte en gras */
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+        /* Ombre pour lisibilité */
+        z-index: 2;
+        /* Assure que le texte est au-dessus de l'image */
+    }
+}
+
+
+
+
+/*************** Page 3D ***************/
+
+/* Arrière plan*/
+
+.page-3D {
+    background: url("../img/fond\ partie\ 1.2.png") no-repeat center center;
+    background-size: cover;
+    background-attachment: fixed;
+    /* Rend le fond fixe */
+    margin: 0;
+    padding: 0;
+}
+
+
+/* Texte 3D */
+
+.header-3D {
+    text-align: center;
+    padding: 140px 0 140px;
+}
+
+.title-3D {
+    font-size: 6rem;
+    font-family: 'Inter var', sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: transparent;
+    -webkit-text-stroke: 1px #000;
+    /* Contour noir */
+    top: 140px;
+}
+
+/* Galerie 3D */
+
+.galerie-3D {
+    /* Réglages de la galerie */
+    --gap: 18px;
+    /* Espace entre les images */
+    --largeur: min(1630px, 100vw - 80px);
+    /* Largeur totale de la ligne 1 */
+    --u: calc((var(--largeur) - 2 * var(--gap)) / 3.7778);
+    /* Taille d'un carré : 1 carré + 1 image 16:9 + 1 carré = 3,7778 unités */
+
+    padding-bottom: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--gap);
+}
+
+.ligne-3D {
+    display: flex;
+    justify-content: center;
+    gap: var(--gap);
+}
+
+.carte3D {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+/* Petites : carrées, même hauteur que la grande */
+.carte3D--petite {
+    width: var(--u);
+    aspect-ratio: 1 / 1;
+}
+
+/* Grande (ligne 1) et larges (ligne 2) : même taille, format 16:9 */
+.carte3D--grande,
+.carte3D--large {
+    width: calc(var(--u) * 1.7778);
+    aspect-ratio: 16 / 9;
+}
+
+.carte3D img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Remplit le cadre sans déformer */
+    display: block;
+}
+
+.carte3D:hover {
+    transform: scale(1.05);
+}
+
+/* Tablette : la grande image passe au-dessus, les petites en dessous */
+@media (max-width: 1024px) {
+    .galerie-3D {
+        padding: 0 40px 100px;
+    }
+
+    .ligne-3D {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .ligne-3D--trio .carte3D--grande {
+        order: -1;
+        width: 100%;
+    }
+
+    .carte3D--petite,
+    .carte3D--large {
+        width: calc((100% - var(--gap)) / 2);
+    }
+}
+
+/* Mobile : une image par ligne */
+@media (max-width: 768px) {
+    .galerie-3D {
+        padding: 0 20px 80px;
+    }
+
+    .carte3D--petite,
+    .carte3D--large {
+        width: 100%;
+    }
+
+    .title-3D {
+        font-size: 3.5rem;
+    }
+}
+
+
+/* Lightbox */
+
+
+.lightbox {
+    display: none;
+    /* Masqué par défaut */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    /* Fond noir transparent */
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Image dans la lightbox */
+.lightbox-image {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 10px;
+}
+
+/* Bouton fermer */
+.close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 2rem;
+    color: white;
+    cursor: pointer;
+}
+
+
+
+/*************** Page Graphisme ***************/
+
+
+
+/* Arrière plan*/
+
+.page-graphisme {
+    background: url("../img/fond\ partie\ 1.2.png") no-repeat center center;
+    background-size: cover;
+    background-attachment: fixed;
+    /* Rend le fond fixe */
+    margin: 0;
+    padding: 0;
+}
+
+/* Texte Graphisme */
+
+.header-graphisme {
+    text-align: center;
+    padding: 140px 0 140px;
+}
+
+/* Galerie Graphisme */
+
+.galerie-graphisme {
+    /* Réglages de la galerie */
+    --gap: 18px;
+    /* Espace entre les images */
+    --largeur: min(1300px, 100vw - 80px);
+    /* Largeur totale des deux lignes */
+
+    padding-bottom: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--gap);
+}
+
+.ligne-graphisme {
+    display: flex;
+    justify-content: center;
+    gap: var(--gap);
+    width: var(--largeur);
+}
+
+.carteGraph {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+/* Ligne 1 : 3 flyers au format A (A4, A5...) */
+.carteGraph--flyer {
+    width: calc((var(--largeur) - 2 * var(--gap)) / 3);
+    aspect-ratio: 1 / 1.414;
+}
+
+/* Ligne 2 : 2 grandes images au format paysage */
+.carteGraph--large {
+    width: calc((var(--largeur) - var(--gap)) / 2);
+    aspect-ratio: 16 / 9;
+}
+
+.carteGraph img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Remplit le cadre sans déformer */
+    display: block;
+}
+
+/* Pour un logo : affiché en entier sur fond blanc, sans être recadré */
+.carteGraph--logo {
+    background-color: #ffffff;
+}
+
+.carteGraph--logo img {
+    object-fit: contain;
+    padding: 40px;
+}
+
+.carteGraph:hover {
+    transform: scale(1.05);
+}
+
+/* Tablette */
+@media (max-width: 1024px) {
+    .galerie-graphisme {
+        --largeur: calc(100vw - 80px);
+        padding-bottom: 100px;
+    }
+
+    .ligne-graphisme {
+        flex-wrap: wrap;
+    }
+
+    .carteGraph--large {
+        width: 100%;
+    }
+}
+
+/* Mobile : une image par ligne */
+@media (max-width: 768px) {
+    .galerie-graphisme {
+        --largeur: calc(100vw - 40px);
+        padding-bottom: 80px;
+    }
+
+    .carteGraph--flyer {
+        width: 100%;
+    }
+}
+
+
+
+/*************** Page Webdesign ***************/
+
+.page-Webdesign {
+    background: url("../img/fond\ partie\ 1.2.png") no-repeat center center;
+    background-size: cover;
+    background-attachment: fixed;
+    /* Rend le fond fixe */
+    margin: 0;
+    padding: 0;
+}
+
+/* Texte Graphisme */
+
+.header-Webdesign {
+    text-align: center;
+    padding: 140px 0 140px;
+}
+
+/* Container des images */
+
+
+.Webdesign-gallery {
+    display: flex;
+    justify-content: center;
+    /* Centre l'ensemble de la grille */
+    gap: 18px;
+    /* Même espace que les pages 3D et Graphisme */
+    padding-bottom: 140px;
+}
+
+/* Style général des images */
+.Webdesign-gallery img {
+    border-radius: 20px;
+    /* Coins arrondis */
+    object-fit: cover;
+    /* Remplit l'espace sans déformation */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    /* Ombre portée */
+    transition: transform 0.3s ease;
+    /* Animation au survol */
+}
+
+/* Images grandes sur les côtés */
+.image-Webdesign img {
+    width: 422px;
+    /* Largeur */
+    height: 422px;
+    /* Hauteur */
+}
+
+/* Animation au survol */
+.Webdesign-gallery img:hover {
+    transform: scale(1.05);
+    /* Agrandit légèrement au survol */
+}
+
+/*************** Page En Accord ***************/
+
+.page-maquette {
+    background: url("../img/fond\ partie\ 1.2.png") no-repeat center center;
+    background-size: cover;
+    background-attachment: fixed;
+    /* Rend le fond fixe */
+    margin: 0;
+    padding: 0;
+}
+
+#début {
+    width: 1260px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#DC {
+    width: 1260px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.textX {
+    display: flex;
+    flex-direction: column;
+    width: 500px;
+    gap: 30px;
+}
+
+.textX h1 {
+    font-size: 36px;
+}
+
+.textX a {
+    text-decoration: none;
+    color: #000000;
+}
+
+.imgX img {
+    width: 422px;
+    border-radius: 20px;
+    /* Coins arrondis */
+}
+
+#travail {
+    width: 1260px;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    /* Active flexbox */
+    flex-direction: column;
+    /* Aligne les enfants verticalement */
+    gap: 40px;
+    /* Ajoute un espacement vertical entre les divs */
+    padding-top: 140px;
+}
+
+#travail div h1 {
+    margin-bottom: 30px;
+    /* Ajoute un espace sous le titre */
+}
+
+
+
+
+#audit {
+    width: 1260px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-top: 140px;
+}
+
+#audit div h1 {
+    margin-bottom: 20px;
+    /* Ajoute un espace sous le titre */
+}
+
+#audit div ul {
+    margin-bottom: 30px;
+    /* Ajoute un espace sous le titre */
+}
+
+.colux {
+    width: 1260px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.auditIMG img {
+    width: 600px;
+    height: auto;
+    padding-top: 30px;
+}
+
+.textUX {
+    width: 500px;
+    gap: 40px;
+}
+
+.maquettes {
+    width: 1260px;
+    margin-left: auto;
+    margin-right: auto;
+    justify-content: center;
+    align-items: center;
+    padding-top: 140px;
+}
+
+.maquettes img {
+    width: 1000px;
+    height: auto;
+    padding-bottom: 140px;
+}
+
+.Mimg {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 30px;
+}
+
+.Mimg2 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.Mimg2 img {
+    width: 500px;
+    height: auto;
+}

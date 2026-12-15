@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graphisme</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+
+<body class="page-graphisme">
+
+    <!-- NAVBAR -->
+
+    <header class="hero-section">
+        <nav class="navbar">
+            <a href="index.html"><img src="img/logo rond.png" alt="Logo" class="logo"></a>
+            <div class="nav-center">
+                <ul class="nav-links">
+                    <li><a href="index.html#cards-section">PROJETS</a></li>
+                    <li><a href="index.html#apropos">À PROPOS</a></li>
+                </ul>
+            </div>
+            <a href="index.html#contact" class="nav-contact">CONTACT</a>
+        </nav>
+    </header>
+    <!-- Texte 3D -->
+    <section class="header-graphisme">
+        <h1 class="title-3D">Graphisme</h1>
+    </section>
+
+
+    <!-- Images graphisme -->
+
+    <section class="galerie-graphisme" id="cartesGraphisme">
+
+        <!-- Ligne 1 : trois flyers -->
+        <div class="ligne-graphisme">
+            <div class="carteGraph carteGraph--flyer">
+                <img src="img/flyer_festival.jpg" alt="Flyer Music Festival" class="card-grpahisme">
+            </div>
+            <div class="carteGraph carteGraph--flyer">
+                <img src="img/Flyer harcèlement.png" alt="Affiche de sensibilisation contre le harcèlement" class="card-grpahisme">
+            </div>
+            <div class="carteGraph carteGraph--flyer">
+                <img src="img/Summer.png" alt="Flyer Tropical Paradise Summer" class="card-grpahisme">
+            </div>
+        </div>
+
+        <!-- Ligne 2 : deux grandes images -->
+        <div class="ligne-graphisme">
+            <div class="carteGraph carteGraph--large">
+                <img src="img/Carte musée.jpg" alt="Carte du musée Crozatier, Jean de La Fontaine" class="card-grpahisme">
+            </div>
+            <div class="carteGraph carteGraph--large carteGraph--logo">
+                <img src="img/en_Accord.png" alt="Logo En accord" class="card-grpahisme">
+            </div>
+        </div>
+
+    </section>
+    
+    
+    <!-- Lightbox (caché par défaut) -->
+
+    <div id="lightbox" class="lightbox">
+        <span class="close">&times;</span>
+        <img class="lightbox-image" id="lightbox-img" alt="Aperçu de l'image">
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="line-decoration"></div>
+        </div>
+
+        <div class="footer-content">
+            <p class="footer-title">ME CONTACTER</p>
+            <div class="footer-details">
+                <p class="footer-email">melodie.serre25@gmail.com</p>
+                <p class="footer-phone">06 89 05 78 28</p>
+                <a href="https://www.linkedin.com/in/m%C3%A9lodie-serre-565a9827a/" class="footer-linkedin"
+                    target="_blank">
+                    <img src="img/linkedin_logo.svg.png" alt="LinkedIn" class="linkedin-logo">
+                </a>
+            </div>
+
+            <div class="scroll-up">
+                <a href="#top" class="scroll-arrow">
+                    <img src="img/uiw_up-circle.png" alt="Retour en haut" class="up-arrow">
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="line-decoration"></div>
+            <p class="footer-portfolio">PORTFOLIO MÉLODIE SERRE</p>
+        </div>
+    </footer>
+</body>
+<script src="JS/bouton remonter vers le haut anim.js" defer></script>
+<script src="JS/lightbox.js" defer></script>
+<script src="JS/navbar.js" defer></script>
+
+</html>
